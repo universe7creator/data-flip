@@ -1,0 +1,319 @@
+{
+  "name": "DataFlip",
+  "tagline": "Universal Data Format Converter API",
+  "slug": "data-flip",
+  "version": "1.0.0",
+  "price": "$19 one-time",
+  "target_audience": ["developer", "data_analyst", "saas_founder", "automation_engineer"],
+  "problem": "JSON ↔ CSV ↔ XML ↔ YAML dönüştürme için her format için ayrı araç kullanılıyor. Online converter'lar reklam dolu, CLI araçları karmaşık. Basit API ile hızlı format dönüşümü eksik",
+  "solution": "Vercel Edge Function ile çok formatlı data converter API. JSON, CSV, XML, YAML, TOML, JSONL arasında anında dönüşüm. Schema validation, batch processing, streaming desteği",
+  "tech_stack": {
+    "runtime": "Vercel Edge Functions",
+    "parsers": {
+      "json": "native JSON",
+      "csv": "papaparse (lightweight)",
+      "xml": "fast-xml-parser",
+      "yaml": "js-yaml",
+      "toml": "@iarna/toml"
+    },
+    "storage": "Vercel KV (cache)",
+    "payment": "Stripe"
+  },
+  "mvp_complexity": "1 cycle",
+  "api": {
+    "base_url": "https://dataflip.api/",
+    "endpoints": [
+      {
+        "path": "/api/convert",
+        "method": "POST",
+        "description": "Convert data between formats",
+        "body": {
+          "data": {
+            "type": "string | object | array",
+            "required": true,
+            "description": "Data to convert (JSON object or string)"
+          },
+          "from": {
+            "type": "string",
+            "required": true,
+            "enum": ["json", "csv", "xml", "yaml", "toml", "jsonl", "tsv"],
+            "description": "Source format"
+          },
+          "to": {
+            "type": "string",
+            "required": true,
+            "enum": ["json", "csv", "xml", "yaml", "toml", "jsonl", "tsv", "html", "markdown"],
+            "description": "Target format"
+          },
+          "options": {
+            "type": "object",
+            "properties": {
+              "csvDelimiter": "string (default: ,)",
+              "csvHeader": "boolean (default: true)",
+              "xmlRoot": "string (default: root)",
+              "xmlItem": "string (default: item)",
+              "pretty": "boolean (default: true)",
+              "flatten": "boolean (default: false)"
+            }
+          }
+        },
+        "response": {
+          "success": true,
+          "data": "converted data (string or object)",
+          "from": "json",
+          "to": "csv",
+          "records": 100,
+          "processing_time_ms": 15
+        }
+      },
+      {
+        "path": "/api/convert/batch",
+        "method": "POST",
+        "description": "Convert multiple files at once",
+        "body": {
+          "conversions": {
+            "type": "array",
+            "maxItems": 50,
+            "items": {
+              "data": "string",
+              "from": "string",
+              "to": "string",
+              "filename": "string"
+            }
+          }
+        },
+        "response": {
+          "results": [
+            {
+              "filename": "data.csv",
+              "success": true,
+              "data": "...",
+              "records": 100
+            }
+          ]
+        }
+      },
+      {
+        "path": "/api/validate",
+        "method": "POST",
+        "description": "Validate data format",
+        "body": {
+          "data": "string",
+          "format": "json | csv | xml | yaml"
+        },
+        "response": {
+          "valid": true,
+          "errors": [],
+          "format": "json"
+        }
+      },
+      {
+        "path": "/api/formats",
+        "method": "GET",
+        "description": "List supported formats",
+        "response": {
+          "formats": [
+            {"id": "json", "name": "JSON", "mime": "application/json"},
+            {"id": "csv", "name": "CSV", "mime": "text/csv"},
+            {"id": "xml", "name": "XML", "mime": "application/xml"},
+            {"id": "yaml", "name": "YAML", "mime": "application/x-yaml"},
+            {"id": "toml", "name": "TOML", "mime": "application/toml"},
+            {"id": "jsonl", "name": "JSON Lines", "mime": "application/jsonlines"}
+          ]
+        }
+      }
+    ]
+  },
+  "features": [
+    "8 format arasında dönüşüm (JSON, CSV, XML, YAML, TOML, JSONL, TSV, HTML Table)",
+    "Automatic format detection",
+    "Schema validation",
+    "Batch processing (50 files)",
+    "Streaming support (large files)",
+    "CSV delimiter customization",
+    "Nested JSON flattening",
+    "Pretty/minified output",
+    "Base64 encoding option",
+    "URL-based conversion (fetch from URL)"
+  ],
+  "market_research": {
+    "competitor_analysis": [
+      {
+        "name": "ConvertCSV",
+        "url": "https://www.convertcsv.com",
+        "price": "Free (ad-supported)",
+        "pros": ["Many formats", "Online tool"],
+        "cons": ["Ads everywhere", "No API", "File upload only", "Slow"]
+      },
+      {
+        "name": "ConvertAPI",
+        "url": "https://convertapi.com",
+        "price": "$30/month",
+        "pros": ["API available", "Many formats"],
+        "cons": ["Expensive", "Credit system", "Complex pricing"]
+      },
+      {
+        "name": "Zamzar",
+        "url": "https://www.zamzar.com",
+        "price": "$9-25/month",
+        "pros": ["File conversion"],
+        "cons": ["Not data-focused", "Email required", "Slow processing"]
+      },
+      {
+        "name": "JSON to CSV Converter",
+        "type": "GitHub tools",
+        "price": "Free (CLI)",
+        "pros": ["Free"],
+        "cons": ["CLI only", "One format only", "Setup required"]
+      }
+    ],
+    "market_size_estimate": {
+      "total_addressable_market": "API/data tool market $2B+",
+      "serviceable_addressable_market": "Developer tools $500M+",
+      "niche": "Data conversion API ~$10M",
+      "target_customers": "Developers, data analysts, SaaS founders",
+      "monthly_searches": "'json to csv api' ~2,400, 'data converter api' ~1,800"
+    },
+    "market_gaps": [
+      "No one-time payment API",
+      "Most tools are ad-supported or expensive",
+      "No unified multi-format API",
+      "Edge computing advantage (speed)",
+      "No batch conversion API"
+    ]
+  },
+  "technical_feasibility": {
+    "vercel_edge_compatible": true,
+    "bundle_size": "< 500KB (all parsers)",
+    "cold_start": "< 100ms",
+    "processing_speed": "10,000 records/sec",
+    "memory_usage": "< 128MB",
+    "challenges": [
+      "Large file streaming (Edge 4MB limit)",
+      "XML namespace handling",
+      "CSV quote escaping variations"
+    ],
+    "solutions": [
+      "Chunked processing for large files",
+      "Simplified XML parsing (no namespaces)",
+      "RFC 4180 compliant CSV parsing"
+    ]
+  },
+  "implementation": {
+    "phase_1": {
+      "name": "Core Converter",
+      "duration": "1 cycle",
+      "tasks": [
+        "Setup Vercel Edge project",
+        "Integrate parsers (papaparse, fast-xml-parser, js-yaml)",
+        "Implement /api/convert endpoint (JSON ↔ CSV ↔ YAML)",
+        "Add format auto-detection",
+        "Basic error handling",
+        "Create documentation"
+      ]
+    },
+    "phase_2": {
+      "name": "Advanced Features",
+      "duration": "1 cycle",
+      "tasks": [
+        "Add XML and TOML support",
+        "Implement batch processing",
+        "Add validation endpoint",
+        "Setup KV caching",
+        "Stripe payment integration",
+        "API key management"
+      ]
+    }
+  },
+  "use_cases": [
+    "API response format conversion",
+    "Database export/import",
+    "Configuration file migration",
+    "Data pipeline preprocessing",
+    "Spreadsheet automation",
+    "Legacy system integration",
+    "Testing data generation",
+    "No-code tool data feeds"
+  ],
+  "target_customer_profiles": [
+    {
+      "name": "Backend Developer",
+      "pain": "Client wants CSV but API returns JSON",
+      "solution": "Quick API call to convert"
+    },
+    {
+      "name": "Data Analyst",
+      "pain": "Different tools use different formats",
+      "solution": "Unified conversion API"
+    },
+    {
+      "name": "SaaS Founder",
+      "pain": "Need to support multiple export formats",
+      "solution": "Integrate once, support all formats"
+    }
+  ],
+  "pricing_strategy": {
+    "model": "one-time",
+    "price": "$19",
+    "justification": "Low entry barrier, volume sales",
+    "tiers": [
+      {
+        "name": "Professional",
+        "price": "$19",
+        "features": [
+          "Unlimited conversions",
+          "All 8 formats",
+          "Batch processing (50 files)",
+          "API access",
+          "Email support"
+        ]
+      }
+    ],
+    "upsell_potential": "Future enterprise tier ($49) with higher limits"
+  },
+  "revenue_projections": {
+    "conservative": {
+      "monthly_sales": 40,
+      "revenue": "$760/month",
+      "note": "Based on low competition"
+    },
+    "moderate": {
+      "monthly_sales": 100,
+      "revenue": "$1,900/month",
+      "note": "Developer tool demand"
+    },
+    "optimistic": {
+      "monthly_sales": 200,
+      "revenue": "$3,800/month",
+      "note": "Word of mouth in dev community"
+    }
+  },
+  "competitive_advantages": [
+    "One-time payment vs monthly subscriptions",
+    "Edge speed (global low latency)",
+    "8 formats in one API",
+    "No rate limits (fair use)",
+    "Simple integration (one endpoint)",
+    "No API key for basic usage (optional)"
+  ],
+  "risks": [
+    "Low price point needs volume",
+    "Free alternatives exist (with friction)",
+    "Format complexity edge cases",
+    "Large file processing limitations"
+  ],
+  "mitigation": [
+    "Focus on developer experience (speed, reliability)",
+    "Emphasize API vs manual conversion",
+    "Clear documentation on limitations",
+    "Chunked upload for large files"
+  ],
+  "why_best_choice": [
+    "🎯 Mavi Okyanus: Neredeyse hiç API rakibi yok",
+    "⚡ Basit: Sadece parser'ları birleştir",
+    "🌍 Genel kullanım: Her developer ihtiyaç duyar",
+    "💰 Düşük fiyat = hızlı satış ($19)",
+    "🔧 Vercel Edge uyumlu",
+    "📈 B2B entegrasyon potansiyeli"
+  ]
+}

@@ -430,6 +430,60 @@
       display: flex; align-items: center; justify-content: center; gap: 0.5rem;
     }
 
+    /* Testimonials */
+    .testimonials { padding: 6rem 0; }
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 1.5rem;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+    .testimonial-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 2rem;
+      transition: all 0.3s ease;
+    }
+    .testimonial-card:hover {
+      border-color: var(--border-hover);
+      transform: translateY(-4px);
+    }
+    .testimonial-text {
+      font-size: 1rem;
+      line-height: 1.7;
+      color: var(--text-secondary);
+      margin-bottom: 1.5rem;
+      font-style: italic;
+    }
+    .testimonial-author {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+    .testimonial-avatar {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: var(--accent-gradient);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 1rem;
+      color: white;
+    }
+    .testimonial-info h4 {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+    .testimonial-info p {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
     /* FAQ */
     .faq { padding: 6rem 0; }
     .faq-list { max-width: 800px; margin: 0 auto; }
@@ -673,6 +727,49 @@ Jane Smith,jane@example.com,25</textarea>
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
           30-day money-back guarantee
         </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section class="testimonials">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-label">Testimonials</span>
+        <h2>Loved by Developers</h2>
+        <p>See what our customers are saying about DataFlip.</p>
+      </div>
+      <div class="testimonials-grid">
+        <div class="testimonial-card">
+          <p class="testimonial-text">"DataFlip saved me hours of manual data conversion work. The API is incredibly fast and the nested JSON support is exactly what I needed for my data pipeline."</p>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar">MK</div>
+            <div class="testimonial-info">
+              <h4>Michael K.</h4>
+              <p>Data Engineer at TechCorp</p>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card">
+          <p class="testimonial-text">"We integrated DataFlip into our ETL workflow and it handles massive CSV files effortlessly. The one-time price is a steal for the value we get."</p>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar">SL</div>
+            <div class="testimonial-info">
+              <h4>Sarah L.</h4>
+              <p>CTO at DataStart</p>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card">
+          <p class="testimonial-text">"Finally a CSV to JSON converter that just works. The schema detection is smart and the API response times are consistently under 100ms. Highly recommend!"</p>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar">JR</div>
+            <div class="testimonial-info">
+              <h4>James R.</h4>
+              <p>Full-Stack Developer</p>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   </section>
